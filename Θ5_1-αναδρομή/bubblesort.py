@@ -46,7 +46,7 @@ orderedlist, swaps = bubblesort_I(alist)
 print("Sorted list:", orderedlist)
 print("Number of swaps:", swaps)
 
-raise SystemExit
+
 
 def visualize_bubblesort(alist, interval=150):
     values = alist.copy()
