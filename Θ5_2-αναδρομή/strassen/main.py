@@ -2,41 +2,34 @@
 import random
 
 
-def rmatr(x, q):
-    """Δημιουργεί τετραγωνικό πίνακα με τυχαίους ακεραίους στο [0, q)."""
-    if x < 0 or int(x) != x or q <= 0:
-        raise ValueError("x must be a non-negative integer and q must be positive.")
-    n = int(x)
-    return [[random.randint(0, q - 1) for j in range(n)] for i in range(n)]
-
-
 def matrm(A, B):
-    """Πολλαπλασιάζει δύο πίνακες που αναπαρίστανται ως λίστες από λίστες."""
-    rows, common, columns = len(A), len(B), len(B[0])
-    return [
-        [sum(A[i][k] * B[k][j] for k in range(common)) for j in range(columns)]
-        for i in range(rows)
-    ]
-
-
-def fillt(A):
-    """Συμπληρώνει τετραγωνικό πίνακα με μηδενικά, ώστε το μέγεθός του να γίνει η επόμενη δύναμη του 2."""
+    """Πολλαπλασιάζει δύο τετραγωνικούς πίνακες n x n (λίστες από λίστες)."""
     n = len(A)
-    size = 1
-    while size < n:
-        size *= 2
+    C = [[0] * n for i in range(n)]
+    for i in range(n):
+        for j in range(n):
+            for k in range(n):
+                C[i][j] += A[i][k] * B[k][j]
+    return C
 
-    padded = []
-    for i in range(size):
-        row = []
-        for j in range(size):
-            if i < n and j < n:
-                row.append(A[i][j])
-            else:
-                row.append(0)
-        padded.append(row)
 
-    return padded
+def add(A, B):
+    """Προσθέτει δύο τετραγωνικούς πίνακες n x n."""
+    n = len(A)
+    C = [[0] * n for i in range(n)]
+    for i in range(n):
+        for j in range(n):
+            C[i][j] = A[i][j] + B[i][j]
+    return C
+
+def subtract(A, B):
+    """Αφαιρεί τον πίνακα B από τον πίνακα A (τετραγωνικοί πίνακες n x n)."""
+    n = len(A)
+    C = [[0] * n for i in range(n)]
+    for i in range(n):
+        for j in range(n):
+            C[i][j] = A[i][j] - B[i][j]
+    return C
 
 
 def split(A):
@@ -50,14 +43,6 @@ def split(A):
     return A11, A12, A21, A22
 
 
-def add(A, B):
-    """Προσθέτει δύο πίνακες ίδιου μεγέθους."""
-    return [[A[i][j] + B[i][j] for j in range(len(A[i]))] for i in range(len(A))]
-
-
-def subtract(A, B):
-    """Αφαιρεί τον πίνακα B από τον πίνακα A."""
-    return [[A[i][j] - B[i][j] for j in range(len(A[i]))] for i in range(len(A))]
 
 
 def multR(A, B):
@@ -103,23 +88,12 @@ def multRS(A, B):
             + [C21[i] + C22[i] for i in range(half)])
 
 
-def recmult(A, B):
-    """Κλασικός αναδρομικός πολλαπλασιασμός για τετραγωνικούς πίνακες οποιουδήποτε μεγέθους."""
-    n = len(A)
-    C = multR(fillt(A), fillt(B))
-    return [row[:n] for row in C[:n]]
+n = 4  # για τις multR, multRS το n πρέπει να είναι δύναμη του 2
+A = [[random.randint(0, 9) for j in range(n)] for i in range(n)]
+B = [[random.randint(0, 9) for j in range(n)] for i in range(n)]
 
 
-def recmultS(A, B):
-    """Πολλαπλασιασμός Strassen για τετραγωνικούς πίνακες οποιουδήποτε μεγέθους."""
-    n = len(A)
-    C = multRS(fillt(A), fillt(B))
-    return [row[:n] for row in C[:n]]
 
-
-n = 4
-A = rmatr(n, 10)
-B = rmatr(n, 10)
 
 print("A:")
 for row in A:
@@ -133,10 +107,10 @@ print("A * B using matrm:")
 for row in matrm(A, B):
     print(*row)
 
-print("A * B using recmult:")
-for row in recmult(A, B):
+print("A * B using multR:")
+for row in multR(A, B):
     print(*row)
 
-print("A * B using recmultS:")
-for row in recmultS(A, B):
+print("A * B using multRS:")
+for row in multRS(A, B):
     print(*row)
