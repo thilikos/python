@@ -4,6 +4,5 @@ from multR import multR
 
 def recmult(A, B):
     n = len(A)
-    if n != len(B):
-        raise ValueError("A and B must be equally sized square matrices.")
-    return multR(fillt(A), fillt(B))[:n, :n]
+    C = multR(fillt(A), fillt(B))
+    return [row[:n] for row in C[:n]]
