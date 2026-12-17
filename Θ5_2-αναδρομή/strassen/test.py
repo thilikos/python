@@ -43,6 +43,8 @@ def split(A):
     return A11, A12, A21, A22
 
 
+
+
 def multR(A, B):
     """Κλασικός αναδρομικός πολλαπλασιασμός πινάκων (το μέγεθος πρέπει να είναι δύναμη του 2)."""
     n = len(A)
@@ -89,6 +91,7 @@ def multRS(A, B):
 n = 2**9  # για τις multR, multRS το n πρέπει να είναι δύναμη του 2
 A = [[random.randint(0, 9) for j in range(n)] for i in range(n)]
 B = [[random.randint(0, 9) for j in range(n)] for i in range(n)]
+
 
 
 
