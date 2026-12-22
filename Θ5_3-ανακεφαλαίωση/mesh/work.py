@@ -23,3 +23,14 @@ def MeshTriangle(x, y, L):
         MeshTriangle([x[0], a[0], a[2]], [y[0], b[0], b[2]], L - 1)
         MeshTriangle([x[1], a[1], a[0]], [y[1], b[1], b[0]], L - 1)
         MeshTriangle([x[2], a[2], a[1]], [y[2], b[2], b[1]], L - 1)
+
+
+plt.close('all')
+plt.axis('off')
+r = 8
+x = [0, 3, 1]
+y = [0, 0, 2]
+fill(x, y, [1, 1, 1])
+# No "hold on" needed: matplotlib keeps drawing on the same axes
+MeshTriangle(x, y, r)
+plt.show()
